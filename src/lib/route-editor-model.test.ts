@@ -153,6 +153,20 @@ describe("verticesToSegment", () => {
 
     expect(next.from).toEqual(custom);
   });
+
+  it("measures the distance along the drawn path, not between the cities", () => {
+    const baku = stop("baku-port");
+    const tbilisi = stop("tbilisi");
+    const bend: [number, number] = [41.2, 47.5];
+    const next = verticesToSegment(makeSegment({ distanceKm: 1 }), [
+      { coordinate: baku.coordinates, stopId: "baku-port" },
+      { coordinate: bend, stopId: null },
+      { coordinate: tbilisi.coordinates, stopId: "tbilisi" },
+    ]);
+
+    expect(next.distanceKm).toBe(pathLengthKm([baku.coordinates, bend, tbilisi.coordinates]));
+    expect(next.distanceKm).toBeGreaterThan(pathLengthKm([baku.coordinates, tbilisi.coordinates]));
+  });
 });
 
 describe("validateVertices", () => {
@@ -294,7 +308,7 @@ describe("detachStopFromRoutes", () => {
 
     expect(kept.stopIds).toEqual(["vienna", "berlin"]);
     expect(kept.displayCoordinates).toEqual([vienna(), prague(), berlin()]);
-    expect(kept.distanceKm).toBe(600);
+    expect(kept.distanceKm).toBe(pathLengthKm([vienna(), prague(), berlin()]));
   });
 
   it("removes a leg left with a single city and reports it", () => {

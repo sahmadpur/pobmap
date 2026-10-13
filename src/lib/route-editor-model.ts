@@ -160,6 +160,9 @@ export function verticesToSegment(
     ...segment,
     from,
     to,
+    // The distance follows the drawn line: a leg bent around terrain or a
+    // detour is longer than the straight hop between its cities.
+    distanceKm: pathLengthKm(displayCoordinates),
     stopIds,
     coordinates,
     displayCoordinates: displayCoordinates.length >= 2 ? displayCoordinates : undefined,
@@ -334,17 +337,10 @@ export function detachStopFromRoutes(
         return [];
       }
 
-      const endsMoved = first > 0 || last < vertices.length - 1;
       vertices = vertices
         .slice(first, last + 1)
         .map((vertex) => (vertex.stopId === stopId ? { ...vertex, stopId: null } : vertex));
-      const next = verticesToSegment(segment, vertices);
-
-      return [
-        endsMoved
-          ? { ...next, distanceKm: pathLengthKm(vertices.map((vertex) => vertex.coordinate)) }
-          : next,
-      ];
+      return [verticesToSegment(segment, vertices)];
     });
 
     if (touched) {

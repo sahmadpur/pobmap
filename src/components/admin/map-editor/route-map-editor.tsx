@@ -435,7 +435,7 @@ export function RouteMapEditor() {
         mode: draftMode,
         from: { az: "", en: "", ru: "" },
         to: { az: "", en: "", ru: "" },
-        distanceKm: pathLengthKm(cleaned.map((vertex) => vertex.coordinate)),
+        distanceKm: 0,
         coordinates: [],
         stopIds: [],
       },
