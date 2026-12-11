@@ -47,9 +47,11 @@ const CorridorMapCanvas = dynamic(() => import("@/components/map/corridor-map-ca
 });
 
 const LOCALE_LABELS: Record<SupportedLocale, string> = {
-  az: "Azerbaijani",
+  // Each language names itself, so a visitor can find theirs without reading
+  // the current one.
+  az: "Azərbaycan dili",
   en: "English",
-  ru: "Russian",
+  ru: "Русский",
 };
 
 const TRANSPORT_MODE_ORDER: TransportMode[] = ["rail", "ship", "road"];

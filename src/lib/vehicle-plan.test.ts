@@ -3,7 +3,7 @@ import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { getTransportStop } from "@/data/transport-stops";
+import { getTransportStop, registerTransportStops } from "@/data/transport-stops";
 import { normalizeCorridorRoute } from "@/lib/corridor-stop-utils";
 import { getSegmentRenderCoordinates } from "@/lib/map-utils";
 import { createPathSampler } from "@/lib/vehicle-path";
@@ -77,14 +77,19 @@ function expectCloseTo(actual: Coordinate, expected: Coordinate) {
 
 // The live corridor data the app renders, normalized the same way listRoutes
 // does. Exercising the real store keeps the pinned segment and stop ids honest.
-const liveRoutes: CorridorRoute[] = (
-  JSON.parse(
-    readFileSync(
-      path.resolve(__dirname, "../data/admin-store.json"),
-      "utf8",
-    ),
-  ) as { routes: CorridorRoute[] }
-).routes.map(normalizeCorridorRoute);
+const liveStore = JSON.parse(
+  readFileSync(path.resolve(__dirname, "../data/admin-store.json"), "utf8"),
+) as {
+  routes: CorridorRoute[];
+  stops: Parameters<typeof registerTransportStops>[0];
+  markers: Parameters<typeof registerTransportStops>[1];
+};
+
+// Admin cities and markers (Port of Baku among them) are stops too, as in the
+// app, which registers them before normalizing routes.
+registerTransportStops(liveStore.stops, liveStore.markers);
+
+const liveRoutes: CorridorRoute[] = liveStore.routes.map(normalizeCorridorRoute);
 
 const liveEastWest = liveRoutes.find((candidate) => candidate.id === "east-west")!;
 const liveNorthWest = liveRoutes.find((candidate) => candidate.id === "north-west")!;
@@ -144,14 +149,14 @@ describe("planVehicles on live East-West data", () => {
     const caspian = plan(plans, "east-west:aktau-baku");
 
     expect(caspian.mode).toBe("ship");
-    expectJourney(caspian, ["aktau", "baku-port"]);
+    expectJourney(caspian, ["aktau", "port-of-baku"]);
   });
 
   it("runs a train from Baku to Boyuk Kasik along part of the BTK line", () => {
     const btk = plan(plans, "east-west:baku-boyuk-kasik");
 
     expect(btk.mode).toBe("rail");
-    expectJourney(btk, ["baku-port", "boyuk-kasik"]);
+    expectJourney(btk, ["port-of-baku", "boyuk-kasik"]);
   });
 
   it("stops the Baku train well short of Kars", () => {
@@ -179,7 +184,7 @@ describe("planVehicles on live East-West data", () => {
   it("keeps trains off dotted, unbuilt track", () => {
     const keys = plans.map((item) => item.key);
 
-    expect(keys).not.toContain("east-west:east-west-nakhchivan-kars");
+    expect(keys).not.toContain("east-west:east-west-sadarak-kars");
 
     const zangezur = plans.find((item) => item.key === "east-west:east-west-zangezur");
 
@@ -237,7 +242,10 @@ describe("planVehicles on live North-West data", () => {
     const unpinned = plans.filter(
       (candidate) =>
         !candidate.key.endsWith("moscow-baku") &&
-        !candidate.key.endsWith("baku-kars"),
+        !candidate.key.endsWith("baku-kars") &&
+        // Long hauls carry several evenly spaced vehicles with set phases.
+        !plans.some((other) => other.key.startsWith(`${candidate.key}@`)) &&
+        !candidate.key.includes("@"),
     );
 
     expect(unpinned.length).toBeGreaterThan(0);
@@ -247,7 +255,7 @@ describe("planVehicles on live North-West data", () => {
   });
 
   it("does not double up on segments a pinned journey already covers", () => {
-    ["north-west-main-1", "north-west-yalama-baku", "north-west-btk"].forEach((segmentId) => {
+    ["north-west-main-1", "north-west-baku-port-yalama", "north-west-ganja-baku-port", "north-west-btk"].forEach((segmentId) => {
       expect(
         plans.some((candidate) => candidate.key.endsWith(segmentId)),
         `${segmentId} should be left to its pinned journey`,
@@ -312,47 +320,62 @@ describe("planVehicles direction rules", () => {
   );
 });
 
-describe("planVehicles quotas", () => {
-  it("keeps pinned vehicles when the global cap truncates the list", () => {
+describe("planVehicles coverage", () => {
+  it("runs traffic on every solid line of every live corridor", () => {
+    const plans = planVehicles(liveRoutes);
+    const keys = plans.map((plan) => plan.key);
+    // Pinned journeys stand in for the segments they ride.
+    const pinnedSegments = new Set([
+      "east-west:east-west-aktau-port-of-baku",
+      "east-west:east-west-btk",
+      "north-west:north-west-main-1",
+      "north-west:north-west-baku-port-yalama",
+      "north-west:north-west-ganja-baku-port",
+      "north-west:north-west-btk",
+    ]);
+
+    liveRoutes.forEach((liveRoute) => {
+      liveRoute.segments
+        .filter((candidate) => candidate.lineStyle !== "dotted")
+        .forEach((candidate) => {
+          const key = `${liveRoute.id}:${candidate.id}`;
+
+          if (pinnedSegments.has(key)) {
+            return;
+          }
+
+          expect(keys, `${key} should carry a vehicle`).toContain(key);
+        });
+    });
+  });
+
+  it("keeps pinned vehicles however many corridors are on", () => {
     const filler = Array.from({ length: 20 }, (_, routeIndex) =>
       route(
         `filler-${routeIndex}`,
         Array.from({ length: 6 }, (_, segmentIndex) =>
           segment(`filler-${routeIndex}-${segmentIndex}`, [
             [0, segmentIndex],
-            [50, segmentIndex + 40],
+            [5, segmentIndex + 4],
           ]),
         ),
       ),
     );
     const eastWest = route("east-west", [
       segment(
-        "east-west-caspian-kz",
-        [stopCoordinate("aktau"), stopCoordinate("baku-port")],
+        "east-west-aktau-port-of-baku",
+        [stopCoordinate("aktau"), stopCoordinate("port-of-baku")],
         "ship",
-        ["aktau", "baku-port"],
-      ),
-      segment(
-        "east-west-btk",
-        [
-          stopCoordinate("baku-port"),
-          stopCoordinate("ganja"),
-          stopCoordinate("boyuk-kasik"),
-          stopCoordinate("tbilisi"),
-          stopCoordinate("kars"),
-        ],
-        "rail",
-        ["baku-port", "ganja", "boyuk-kasik", "tbilisi", "kars"],
+        ["aktau", "port-of-baku"],
       ),
     ]);
     const plans = planVehicles([...filler, eastWest]);
 
-    expect(plans.length).toBe(60);
+    expect(plans.length).toBe(121);
     expect(plans[0].key).toBe("east-west:aktau-baku");
-    expect(plans[1].key).toBe("east-west:baku-boyuk-kasik");
   });
 
-  it("caps each mode independently", () => {
+  it("gives every segment a vehicle regardless of mode or count", () => {
     const rails = Array.from({ length: 10 }, (_, index) =>
       segment(`rail-${index}`, [
         [0, 0],
@@ -371,8 +394,45 @@ describe("planVehicles quotas", () => {
     );
     const plans = planVehicles([route("south-west", [...rails, ...ships])]);
 
-    expect(plans.filter((plan) => plan.mode === "rail").length).toBe(6);
+    expect(plans.filter((plan) => plan.mode === "rail").length).toBe(10);
     expect(plans.filter((plan) => plan.mode === "ship").length).toBe(3);
+  });
+
+  it("spreads extra vehicles evenly along a long haul", () => {
+    const plans = planVehicles([
+      route("south-west", [
+        segment("long", [
+          [40, 0],
+          [40, 30],
+        ]),
+      ]),
+    ]);
+
+    expect(plans.map((plan) => plan.key)).toEqual([
+      "south-west:long",
+      "south-west:long@2",
+      "south-west:long@3",
+    ]);
+    expect(new Set(plans.map((plan) => plan.reversed)).size).toBe(1);
+
+    const phases = plans.map((plan) => plan.startFraction!);
+    const gaps = phases
+      .map((phase, index) => (phases[(index + 1) % phases.length] - phase + 1) % 1);
+
+    gaps.forEach((gap) => expect(gap).toBeCloseTo(1 / 3, 5));
+  });
+
+  it("skips slivers too short to show movement", () => {
+    const plans = planVehicles([
+      route("south-west", [
+        segment("sliver", [
+          [40, 10],
+          [40, 10.01],
+        ]),
+      ]),
+    ]);
+
+    expect(plans).toEqual([]);
   });
 });
 

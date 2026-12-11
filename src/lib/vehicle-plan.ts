@@ -8,23 +8,25 @@ import { createPathSampler } from "@/lib/vehicle-path";
 import type {
   Coordinate,
   CorridorRoute,
-  CorridorSegment,
   TransportMode,
 } from "@/types/map";
 
-// How many segments of each mode get a vehicle once the pinned ones are placed.
-// Quotas are per mode rather than per route so short sea crossings still get a
-// ship: picking the longest N segments regardless of mode used to starve the
-// Caspian legs against the trans-Eurasian rail hauls.
-const MAX_ANIMATED_SEGMENTS_PER_MODE: Record<TransportMode, number> = {
-  rail: 6,
-  ship: 12,
-  road: 4,
-};
+// Every built line carries traffic. Corridors used to animate only the six
+// longest rail and twelve longest ship legs each, which was fine while a
+// corridor was a handful of long hauls; once the lines were redrawn city to
+// city (East-West alone has ~80 rail legs) most of Europe, Iran and
+// Turkmenistan sat still. Now each solid run gets its own vehicle, and long
+// runs get extra ones spaced along them so a long haul is never empty for most
+// of its loop.
 
-// Backstop for the case where every corridor is enabled at once. Pinned
-// vehicles are placed first so this can never drop one.
-const MAX_ANIMATED_VEHICLES = 60;
+// A solid run gets one more vehicle per this much path length (degrees), up to
+// MAX_VEHICLES_PER_RUN. Roughly 1,000 km at these latitudes.
+const PATH_LENGTH_PER_VEHICLE = 10;
+const MAX_VEHICLES_PER_RUN = 3;
+
+// Runs shorter than this (degrees, ~5 km) are slivers left by dotting or a
+// junction; a vehicle there would only flicker in place.
+const MIN_RUN_LENGTH = 0.05;
 
 // Corridors whose traffic reads as a single freight flow out of Asia toward
 // Europe. Every vehicle on them travels toward decreasing longitude instead of
@@ -68,6 +70,10 @@ interface PinnedVehicle {
 // longest-N heuristic decides: the Caspian ship's direction depended on its
 // position in the flattened list, Baku-Kars never placed against the six
 // longest rail hauls, and no vehicle ever crossed a segment boundary.
+// Segment and stop ids follow the production data, where East-West starts
+// the BTK line at the new Port of Baku (Alat) and North-West reaches Kars via
+// Ganja. A pin whose ids drift is skipped silently, and its line then falls
+// back to the ordinary one-vehicle-per-line rule, so nothing goes still.
 const PINNED_VEHICLES: PinnedVehicle[] = [
   // The Caspian crossing, always sailing Aktau -> Baku.
   {
@@ -75,22 +81,20 @@ const PINNED_VEHICLES: PinnedVehicle[] = [
     routeId: "east-west",
     legs: [
       {
-        segmentId: "east-west-caspian-kz",
+        segmentId: "east-west-aktau-port-of-baku",
         fromStopId: "aktau",
-        toStopId: "baku-port",
+        toStopId: "port-of-baku",
       },
     ],
   },
-  // The Azerbaijani leg of the BTK line. Boyuk Kasik is a mid-stop of
-  // east-west-btk (Baku - Ganja - Boyuk Kasik - Tbilisi - Kars), not a segment
-  // of its own, so this animates a sub-path of the drawn line.
+  // The Azerbaijani leg of the BTK line, Port of Baku - Ganja - Boyuk Kasik.
   {
     id: "baku-boyuk-kasik",
     routeId: "east-west",
     legs: [
       {
         segmentId: "east-west-btk",
-        fromStopId: "baku-port",
+        fromStopId: "port-of-baku",
         toStopId: "boyuk-kasik",
       },
     ],
@@ -110,7 +114,8 @@ const PINNED_VEHICLES: PinnedVehicle[] = [
         toStopId: "yalama",
       },
       {
-        segmentId: "north-west-yalama-baku",
+        // Drawn Baku -> Yalama; sliced in reverse.
+        segmentId: "north-west-baku-port-yalama",
         fromStopId: "yalama",
         toStopId: "baku-port",
       },
@@ -122,8 +127,14 @@ const PINNED_VEHICLES: PinnedVehicle[] = [
     startFraction: 0,
     legs: [
       {
-        segmentId: "north-west-btk",
+        // Drawn Ganja -> Baku; sliced in reverse.
+        segmentId: "north-west-ganja-baku-port",
         fromStopId: "baku-port",
+        toStopId: "ganja",
+      },
+      {
+        segmentId: "north-west-btk",
+        fromStopId: "ganja",
         toStopId: "kars",
       },
     ],
@@ -235,6 +246,17 @@ function planPinnedVehicles(routes: CorridorRoute[]): {
   return { plans, pinnedSegmentIds };
 }
 
+/** Stable 0-1 phase derived from a key, so reloads look the same. */
+function phaseFromKey(key: string): number {
+  let hash = 0;
+
+  for (let index = 0; index < key.length; index += 1) {
+    hash = (hash * 31 + key.charCodeAt(index)) >>> 0;
+  }
+
+  return (hash % 1000) / 1000;
+}
+
 /**
  * Chooses which segments carry a vehicle, along which path, and in which
  * direction. Kept free of Leaflet so it stays unit-testable; the layer only
@@ -243,59 +265,54 @@ function planPinnedVehicles(routes: CorridorRoute[]): {
 export function planVehicles(routes: CorridorRoute[]): VehiclePlan[] {
   const { plans: pinnedPlans, pinnedSegmentIds } = planPinnedVehicles(routes);
 
-  const quotaPlans = routes.flatMap((route) => {
-    const byMode = new Map<
-      TransportMode,
-      { segment: CorridorSegment; coordinates: Coordinate[]; length: number }[]
-    >();
+  const filledPlans = routes.flatMap((route) => {
+    let alternation = 0;
 
-    route.segments.forEach((segment) => {
+    return route.segments.flatMap((segment) => {
       // A pinned vehicle already runs this line; a second one would double up.
       if (pinnedSegmentIds.has(`${route.id}:${segment.id}`)) {
-        return;
+        return [];
       }
 
       // Vehicles only ride built track: a segment with a dotted (unbuilt)
-      // stretch contributes its longest solid run, or nothing if fully dotted.
-      const coordinates = splitSegmentForDotting(route.id, segment, DOTTED_STRETCHES)
+      // stretch carries traffic on each solid run, or nothing if fully dotted.
+      const runs = splitSegmentForDotting(route.id, segment, DOTTED_STRETCHES)
         .solid.map((run) => ({ run, length: pathLength(run) }))
-        .sort((a, b) => b.length - a.length)[0];
+        .filter(({ length }) => length >= MIN_RUN_LENGTH)
+        .sort((a, b) => b.length - a.length);
 
-      if (!coordinates || coordinates.length <= 0) {
-        return;
-      }
+      return runs.flatMap(({ run, length }, runIndex): VehiclePlan[] => {
+        // The longest run keeps the bare segment key.
+        const runKey = `${route.id}:${segment.id}${runIndex === 0 ? "" : `#${runIndex + 1}`}`;
+        // Corridors outside the westbound set keep alternating traffic so both
+        // freight directions stay visible.
+        const reversed = WESTBOUND_ROUTE_IDS.has(route.id)
+          ? isEastbound(run)
+          : alternation++ % 2 === 1;
+        const count = Math.min(
+          MAX_VEHICLES_PER_RUN,
+          Math.max(1, Math.round(length / PATH_LENGTH_PER_VEHICLE)),
+        );
 
-      const group = byMode.get(segment.mode);
-      const entry = { segment, coordinates: coordinates.run, length: coordinates.length };
+        if (count === 1) {
+          return [{ key: runKey, mode: segment.mode, coordinates: run, reversed, speed: route.animationSpeed }];
+        }
 
-      if (group) {
-        group.push(entry);
-      } else {
-        byMode.set(segment.mode, [entry]);
-      }
+        // Several vehicles on one run share a direction and are spread evenly
+        // around the loop, so they never bunch up.
+        const base = phaseFromKey(runKey);
+
+        return Array.from({ length: count }, (_, index) => ({
+          key: index === 0 ? runKey : `${runKey}@${index + 1}`,
+          mode: segment.mode,
+          coordinates: run,
+          reversed,
+          speed: route.animationSpeed,
+          startFraction: (base + index / count) % 1,
+        }));
+      });
     });
-
-    return Array.from(byMode.entries()).flatMap(([mode, group]) =>
-      group
-        .sort((a, b) => b.length - a.length)
-        .slice(0, MAX_ANIMATED_SEGMENTS_PER_MODE[mode])
-        .map(({ segment, coordinates }) => ({ route, segment, coordinates })),
-    );
   });
 
-  const filledPlans: VehiclePlan[] = quotaPlans.map(
-    ({ route, segment, coordinates }, index) => ({
-      key: `${route.id}:${segment.id}`,
-      mode: segment.mode,
-      coordinates,
-      // Corridors outside the westbound set keep alternating traffic so both
-      // freight directions stay visible.
-      reversed: WESTBOUND_ROUTE_IDS.has(route.id)
-        ? isEastbound(coordinates)
-        : index % 2 === 1,
-      speed: route.animationSpeed,
-    }),
-  );
-
-  return [...pinnedPlans, ...filledPlans].slice(0, MAX_ANIMATED_VEHICLES);
+  return [...pinnedPlans, ...filledPlans];
 }

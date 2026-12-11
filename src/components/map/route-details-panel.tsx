@@ -227,32 +227,23 @@ export function RouteDetailsPanel({
               </span>
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div className={`rounded-2xl border p-4 ${isDark ? "border-white/8 bg-white/5" : "border-slate-200 bg-slate-50/85"}`}>
-                <div className={`flex items-center gap-2 text-xs uppercase tracking-[0.18em] ${isDark ? "text-slate-400" : "text-slate-500"}`}>
-                  <TimerReset className="h-4 w-4" aria-hidden="true" />
-                  {t("panel.transitTime")}
-                </div>
-                <p className={`mt-3 text-lg font-semibold ${isDark ? "text-white" : "text-slate-950"}`}>
-                  {getLocalizedText(route.transitTime, locale)}
-                </p>
+            {/* No distances on the public map: leg km come from the drawn
+                lines, which are presentation paths, not surveyed track. */}
+            <div className={`rounded-2xl border p-4 ${isDark ? "border-white/8 bg-white/5" : "border-slate-200 bg-slate-50/85"}`}>
+              <div className={`flex items-center gap-2 text-xs uppercase tracking-[0.18em] ${isDark ? "text-slate-400" : "text-slate-500"}`}>
+                <TimerReset className="h-4 w-4" aria-hidden="true" />
+                {t("panel.transitTime")}
               </div>
-              <div className={`rounded-2xl border p-4 ${isDark ? "border-white/8 bg-white/5" : "border-slate-200 bg-slate-50/85"}`}>
-                <div className={`flex items-center gap-2 text-xs uppercase tracking-[0.18em] ${isDark ? "text-slate-400" : "text-slate-500"}`}>
-                  <RouteIcon className="h-4 w-4" aria-hidden="true" />
-                  {t("panel.totalDistance")}
-                </div>
-                <p className={`mt-3 text-lg font-semibold ${isDark ? "text-white" : "text-slate-950"}`}>
-                  {route.totalDistanceKm.toLocaleString()} km
-                </p>
-              </div>
+              <p className={`mt-3 text-lg font-semibold ${isDark ? "text-white" : "text-slate-950"}`}>
+                {getLocalizedText(route.transitTime, locale)}
+              </p>
             </div>
 
             <section className={`rounded-2xl border p-4 ${isDark ? "border-white/8 bg-white/4" : "border-slate-200 bg-slate-50/85"}`}>
               <h3 className={`text-xs uppercase tracking-[0.18em] ${isDark ? "text-slate-400" : "text-slate-500"}`}>
                 {t("panel.description")}
               </h3>
-              <p className={`mt-3 text-sm leading-7 ${isDark ? "text-slate-300" : "text-slate-600"}`}>
+              <p className={`mt-3 whitespace-pre-line text-sm leading-7 ${isDark ? "text-slate-300" : "text-slate-600"}`}>
                 {getLocalizedText(route.description, locale)}
               </p>
             </section>
@@ -293,11 +284,6 @@ export function RouteDetailsPanel({
                         ))}
                       </div>
                     </div>
-                    <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${
-                      isDark ? "bg-white/6 text-slate-200" : "bg-slate-100 text-slate-700"
-                    }`}>
-                      {selectedSegment.distanceKm} km
-                    </span>
                   </div>
                 </div>
               ) : (
@@ -408,11 +394,6 @@ export function RouteDetailsPanel({
                             ))}
                           </div>
                         </div>
-                        <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${
-                          isDark ? "bg-white/6 text-slate-200" : "bg-slate-100 text-slate-700"
-                        }`}>
-                          {segment.distanceKm} km
-                        </span>
                       </div>
                     </button>
                           ))}

@@ -30,7 +30,7 @@
   },
   "panel": {
     "emptyTitle": "Select a corridor",
-    "emptyBody": "Tap or click any route to inspect route status, distance, segment mix, and corridor notes.",
+    "emptyBody": "Tap or click any route to inspect route status, segment mix, and corridor notes.",
     "routeOverview": "Route overview",
     "countries": "Countries",
     "transitTime": "Transit time",

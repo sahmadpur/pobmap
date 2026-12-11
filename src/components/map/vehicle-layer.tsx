@@ -18,6 +18,10 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 const VEHICLE_PANE = "corridor-vehicles";
 const TRAIN_CAR_SPACING_PX = 19;
 const EDGE_FADE_PX = 12;
+// A path shorter than this on screen cannot show a vehicle travelling: it
+// would fade in and out on the spot. Hidden until the user zooms in far
+// enough, so short city-to-city legs at overview zoom don't flicker.
+const MIN_VISIBLE_PATH_PX = 40;
 const HEADING_SAMPLE_PX = 2;
 // `animationSpeed` is authored as cycles per second, which made apparent speed
 // depend on both zoom and path length: a vehicle crossed its whole path in
@@ -343,6 +347,11 @@ export function VehicleLayer({
         const headingEps = HEADING_SAMPLE_PX * pathUnitsPerPx;
         const trainSpanUnits = (cars.length - 1) * spacingUnits;
         const cycleUnits = sampler.totalLength + trainSpanUnits;
+
+        if (sampler.totalLength < MIN_VISIBLE_PATH_PX * pathUnitsPerPx) {
+          cars.forEach((car) => car.setAttribute("opacity", "0"));
+          return;
+        }
 
         if (!vehicle.seeded) {
           vehicle.distance = vehicle.startFraction * cycleUnits;

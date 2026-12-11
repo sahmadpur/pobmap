@@ -30,7 +30,7 @@
   },
   "panel": {
     "emptyTitle": "Dəhliz seçin",
-    "emptyBody": "Statusu, məsafəni, seqmentləri və qeydləri görmək üçün istənilən marşruta toxunun və ya klikləyin.",
+    "emptyBody": "Statusu, seqmentləri və qeydləri görmək üçün istənilən marşruta toxunun və ya klikləyin.",
     "routeOverview": "Marşrut icmalı",
     "countries": "Ölkələr",
     "transitTime": "Tranzit müddəti",
