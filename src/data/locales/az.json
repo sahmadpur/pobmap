@@ -36,7 +36,7 @@
     "transitTime": "Tranzit müddəti",
     "totalDistance": "Ümumi məsafə",
     "selectedSegment": "Seçilmiş seqment",
-    "segmentHint": "Xəritədə seçilmiş marşruta yenidən klikləyin ki, konkret seqment açılsın.",
+    "segmentHint": "Konkret seqmentin açılması üçün, xəritədə seçilmiş marşrutu yenidən klikləyin.",
     "segments": "Nəqliyyat seqmentləri",
     "description": "Məlumat",
     "connectedCorridors": "Bağlı dəhlizlər",

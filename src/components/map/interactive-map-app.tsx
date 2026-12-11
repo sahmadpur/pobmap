@@ -187,6 +187,9 @@ export function InteractiveMapApp({
 
   useEffect(() => {
     i18n.changeLanguage(locale);
+    // CSS `text-transform: uppercase` follows <html lang>: under "az" an
+    // English "i" becomes "İ", so keep it in step with the chosen language.
+    document.documentElement.lang = locale;
     window.localStorage.setItem("baku-port-language", locale);
   }, [i18n, locale]);
 
