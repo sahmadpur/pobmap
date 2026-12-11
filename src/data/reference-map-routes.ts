@@ -189,7 +189,7 @@ export const REFERENCE_MAP_ROUTES: CorridorRoute[] = [
     name: localizedText(
       "Şimal-Qərb Dəhlizi",
       "North-West Corridor",
-      "Коридор Северо-Запад",
+      "Коридор Север-Запад",
     ),
     routeColor: "#4F46E5",
     type: "primary",
@@ -299,7 +299,7 @@ export const REFERENCE_MAP_ROUTES: CorridorRoute[] = [
     name: localizedText(
       "Cənub-Qərb Dəhlizi",
       "South-West Corridor",
-      "Коридор Юго-Запад",
+      "Коридор Юг-Запад",
     ),
     routeColor: "#0F766E",
     type: "primary",

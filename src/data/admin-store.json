@@ -7339,7 +7339,7 @@
       "name": {
         "az": "Şimal-Qərb Dəhlizi",
         "en": "North-West Corridor",
-        "ru": "Коридор Северо-Запад"
+        "ru": "Коридор Север-Запад"
       },
       "routeColor": "#4F46E5",
       "type": "primary",
@@ -7371,7 +7371,7 @@
       "description": {
         "az": "Şimal-Qərb nəqliyyat dəhlizinin yaradılması Bakı–Tbilisi–Qars dəmir yolunun 2017-ci ildə istifadəyə verilməsi ilə mümkün olub. Bu dəhlizin formalaşdırılması Bakı–Tbilisi–Qars dəmir yolu vasitəsilə əsasən Türkiyə və Rusiya arasında artan yükdaşıma əməliyyatlarına hesablanıb. Eyni zamanda, Şimal-Qərb nəqliyyat dəhlizi Rusiyanın istehsal etdiyi kömür və taxıl yüklərinin Azərbaycan üzərindən dəmir yolu ilə Türkiyəyə daşınmasını da təmin edir.",
         "en": "The North-West transport corridor became possible with the opening of the Baku–Tbilisi–Kars railway in 2017. The corridor was designed mainly for the growing freight traffic between Türkiye and Russia via the Baku–Tbilisi–Kars railway. The North-West corridor also carries coal and grain produced in Russia by rail through Azerbaijan to Türkiye.",
-        "ru": "Создание транспортного коридора Северо-Запад стало возможным с вводом в эксплуатацию железной дороги Баку–Тбилиси–Карс в 2017 году. Коридор рассчитан главным образом на растущие грузоперевозки между Турцией и Россией по железной дороге Баку–Тбилиси–Карс. Кроме того, коридор Северо-Запад обеспечивает железнодорожную перевозку производимых в России угля и зерна через Азербайджан в Турцию."
+        "ru": "Создание транспортного коридора Север-Запад стало возможным с вводом в эксплуатацию железной дороги Баку–Тбилиси–Карс в 2017 году. Коридор рассчитан главным образом на растущие грузоперевозки между Турцией и Россией по железной дороге Баку–Тбилиси–Карс. Кроме того, коридор Север-Запад обеспечивает железнодорожную перевозку производимых в России угля и зерна через Азербайджан в Турцию."
       },
       "status": "active",
       "animationSpeed": 0.1,
@@ -9512,7 +9512,7 @@
       "name": {
         "az": "Cənub-Qərb Dəhlizi",
         "en": "South-West Corridor",
-        "ru": "Коридор Юго-Запад"
+        "ru": "Коридор Юг-Запад"
       },
       "routeColor": "#A855F7",
       "type": "primary",
@@ -9558,7 +9558,7 @@
       "description": {
         "az": "Dəhliz Fars körfəzi/Hindistan–İran–Azərbaycan–Gürcüstan–Ukrayna–Avropa (və ya Türkiyə–Avropa) coğrafi marşrutu üzrə fəaliyyət göstərir. Bu dəhliz “Azərbaycan Dəmir Yolları” (ADY) QSC-in təşəbbüsü ilə yaradılıb. Marşrutun təqdimatı 12 yanvar 2016–cı ildə Bakıda baş tutub.\nCənub-Qərb dəhlizinin digər alternativ marşrutlarla (xüsusilə, Süveyş kanalından keçməklə dəniz yolu ilə) müqayisədə əsas üstünlüyü tranzit məsafəsini və vaxtını təxminən üç dəfə azaltmasıdır. Belə ki, əgər Fars körfəzi və Hindistandan Avropaya dəniz yolu ilə daşıma (“oceanic freight”) təqribən 35-37 gün təşkil edirsə, Cənub-Qərb dəhlizi marşrutunda bu müddətin perspektivdə 10-12 gün təşkil edir.",
         "en": "The corridor runs along the Persian Gulf/India–Iran–Azerbaijan–Georgia–Ukraine–Europe (or Türkiye–Europe) route. It was created on the initiative of Azerbaijan Railways (ADY) CJSC. The route was presented in Baku on 12 January 2016.\nThe main advantage of the South-West corridor over alternative routes (especially by sea through the Suez Canal) is that it cuts transit distance and time roughly threefold. While ocean freight from the Persian Gulf and India to Europe takes about 35-37 days, on the South-West corridor this time is expected to be 10-12 days.",
-        "ru": "Коридор действует по маршруту Персидский залив/Индия–Иран–Азербайджан–Грузия–Украина–Европа (или Турция–Европа). Он создан по инициативе ЗАО «Азербайджанские железные дороги» (АЖД). Презентация маршрута состоялась 12 января 2016 года в Баку.\nОсновное преимущество коридора Юго-Запад перед альтернативными маршрутами (особенно морским путём через Суэцкий канал) — сокращение транзитного расстояния и времени примерно в три раза. Если морская перевозка («oceanic freight») из Персидского залива и Индии в Европу занимает около 35-37 дней, то по коридору Юго-Запад этот срок в перспективе составит 10-12 дней."
+        "ru": "Коридор действует по маршруту Персидский залив/Индия–Иран–Азербайджан–Грузия–Украина–Европа (или Турция–Европа). Он создан по инициативе ЗАО «Азербайджанские железные дороги» (АЖД). Презентация маршрута состоялась 12 января 2016 года в Баку.\nОсновное преимущество коридора Юг-Запад перед альтернативными маршрутами (особенно морским путём через Суэцкий канал) — сокращение транзитного расстояния и времени примерно в три раза. Если морская перевозка («oceanic freight») из Персидского залива и Индии в Европу занимает около 35-37 дней, то по коридору Юг-Запад этот срок в перспективе составит 10-12 дней."
       },
       "status": "active",
       "animationSpeed": 0.105,
@@ -13427,7 +13427,7 @@
       "description": {
         "az": "Axalkalaki logistika kompleksi - Şərq-Qərb, Şimal-Qərb və Cənub-Qərb dəhlizləri marşrutu üzərində yerləşir.",
         "en": "Akhalkalaki Logistics Complex lies on the East-West, North-West and South-West corridor routes.",
-        "ru": "Логистический комплекс Ахалкалаки расположен на маршруте коридоров Восток-Запад, Северо-Запад и Юго-Запад."
+        "ru": "Логистический комплекс Ахалкалаки расположен на маршруте коридоров Восток-Запад, Север-Запад и Юг-Запад."
       },
       "category": "station",
       "icon": "fas:warehouse",
@@ -13564,7 +13564,7 @@
       "description": {
         "az": "Amsterdam - Cənub-Qərb, Şimal-Cənub dəhlizi marşrutu üzərində Avropa Birliyi şəhəri.",
         "en": "An EU city on the South-West, North-South corridor route.",
-        "ru": "Город ЕС на маршруте коридора Юго-Запад, Север-Юг."
+        "ru": "Город ЕС на маршруте коридора Юг-Запад, Север-Юг."
       },
       "category": "city",
       "icon": "fas:city",
@@ -13609,7 +13609,7 @@
       "description": {
         "az": "Anadolu daxilində Şərq-Qərb, Şimal-Qərb və Cənub-Qərb dəhlizi marşrutlarının kəsişdiyi mərkəzi Türkiyə qovşağı.",
         "en": "A central Turkish hub where the East-West, North-West, and South-West corridor routes cross.",
-        "ru": "Центральный турецкий узел, где пересекаются маршруты коридоров Восток-Запад, Северо-Запад и Юго-Запад."
+        "ru": "Центральный турецкий узел, где пересекаются маршруты коридоров Восток-Запад, Север-Запад и Юг-Запад."
       },
       "category": "city",
       "icon": "fas:city",
@@ -13722,7 +13722,7 @@
       "description": {
         "az": "Şimal-Cənub və Şimal-Qərb dəhlizi marşrutlarının Volqa hövzəsindəki keçid nöqtəsi.",
         "en": "A Volga-basin waypoint on the North-South and North-West corridor routes.",
-        "ru": "Волжский транзитный пункт на маршрутах коридоров Север-Юг и Северо-Запад."
+        "ru": "Волжский транзитный пункт на маршрутах коридоров Север-Юг и Север-Запад."
       },
       "category": "city",
       "icon": "fas:city",
@@ -13908,7 +13908,7 @@
       "description": {
         "az": "Barcelona - Şərq-Qərb, Cənub-Qərb dəhlizi marşrutu üzərində Avropa Birliyi şəhəri.",
         "en": "An EU city on the East-West, South-West corridor route.",
-        "ru": "Город ЕС на маршруте коридора Восток-Запад, Юго-Запад."
+        "ru": "Город ЕС на маршруте коридора Восток-Запад, Юг-Запад."
       },
       "category": "city",
       "icon": "fas:city",
@@ -14001,7 +14001,7 @@
       "description": {
         "az": "Belqrad - Şərq-Qərb, Şimal-Qərb və Cənub-Qərb dəhlizləri marşrutu üzərində yerləşir.",
         "en": "Belgrade lies on the East-West, North-West and South-West corridor routes.",
-        "ru": "Белград расположен на маршруте коридоров Восток-Запад, Северо-Запад и Юго-Запад."
+        "ru": "Белград расположен на маршруте коридоров Восток-Запад, Север-Запад и Юг-Запад."
       },
       "category": "city",
       "icon": "fas:city",
@@ -14070,7 +14070,7 @@
       "description": {
         "az": "Bern - Şərq-Qərb və Cənub-Qərb dəhlizləri marşrutu üzərində yerləşir.",
         "en": "Bern lies on the East-West and South-West corridor routes.",
-        "ru": "Берн расположен на маршруте коридоров Восток-Запад и Юго-Запад."
+        "ru": "Берн расположен на маршруте коридоров Восток-Запад и Юг-Запад."
       },
       "category": "city",
       "icon": "fas:city",
@@ -14207,7 +14207,7 @@
       "description": {
         "az": "Brüssel - Şərq-Qərb, Cənub-Qərb dəhlizi marşrutu üzərində Avropa Birliyi şəhəri.",
         "en": "An EU city on the East-West, South-West corridor route.",
-        "ru": "Город ЕС на маршруте коридора Восток-Запад, Юго-Запад."
+        "ru": "Город ЕС на маршруте коридора Восток-Запад, Юг-Запад."
       },
       "category": "city",
       "icon": "fas:city",
@@ -14231,7 +14231,7 @@
       "description": {
         "az": "Buxarest - Şərq-Qərb, Cənub-Qərb dəhlizi marşrutu üzərində Avropa Birliyi şəhəri.",
         "en": "An EU city on the East-West, South-West corridor route.",
-        "ru": "Город ЕС на маршруте коридора Восток-Запад, Юго-Запад."
+        "ru": "Город ЕС на маршруте коридора Восток-Запад, Юг-Запад."
       },
       "category": "city",
       "icon": "fas:city",
@@ -14255,7 +14255,7 @@
       "description": {
         "az": "Budapeşt - Şərq-Qərb, Cənub-Qərb dəhlizi marşrutu üzərində Avropa Birliyi şəhəri.",
         "en": "An EU city on the East-West, South-West corridor route.",
-        "ru": "Город ЕС на маршруте коридора Восток-Запад, Юго-Запад."
+        "ru": "Город ЕС на маршруте коридора Восток-Запад, Юг-Запад."
       },
       "category": "city",
       "icon": "fas:city",
@@ -14301,7 +14301,7 @@
       "description": {
         "az": "Burqas - Şərq-Qərb, Cənub-Qərb dəhlizi marşrutu üzərində Avropa Birliyi şəhəri.",
         "en": "An EU city on the East-West, South-West corridor route.",
-        "ru": "Город ЕС на маршруте коридора Восток-Запад, Юго-Запад."
+        "ru": "Город ЕС на маршруте коридора Восток-Запад, Юг-Запад."
       },
       "category": "port",
       "icon": "fas:anchor",
@@ -14524,7 +14524,7 @@
       "description": {
         "az": "Duisburg - Şərq-Qərb, Cənub-Qərb, Şimal-Cənub dəhlizi marşrutu üzərində Avropa Birliyi şəhəri.",
         "en": "An EU city on the East-West, South-West, North-South corridor route.",
-        "ru": "Город ЕС на маршруте коридора Восток-Запад, Юго-Запад, Север-Юг."
+        "ru": "Город ЕС на маршруте коридора Восток-Запад, Юг-Запад, Север-Юг."
       },
       "category": "city",
       "icon": "fas:city",
@@ -14615,7 +14615,7 @@
       "description": {
         "az": "Frankfurt - Şərq-Qərb, Cənub-Qərb dəhlizi marşrutu üzərində Avropa Birliyi şəhəri.",
         "en": "An EU city on the East-West, South-West corridor route.",
-        "ru": "Город ЕС на маршруте коридора Восток-Запад, Юго-Запад."
+        "ru": "Город ЕС на маршруте коридора Восток-Запад, Юг-Запад."
       },
       "category": "city",
       "icon": "fas:city",
@@ -14662,7 +14662,7 @@
       "description": {
         "az": "Genoa - Şərq-Qərb, Cənub-Qərb dəhlizi marşrutu üzərində Avropa Birliyi şəhəri.",
         "en": "An EU city on the East-West, South-West corridor route.",
-        "ru": "Город ЕС на маршруте коридора Восток-Запад, Юго-Запад."
+        "ru": "Город ЕС на маршруте коридора Восток-Запад, Юг-Запад."
       },
       "category": "city",
       "icon": "fas:city",
@@ -14935,7 +14935,7 @@
       "description": {
         "az": "Şərq-Qərb, Şimal-Qərb və Cənub-Qərb dəhlizi trafikini Egey dənizi ilə birləşdirən qərbi Anadolu limanı.",
         "en": "A western Anatolian port linking East-West, North-West, and South-West corridor traffic with the Aegean.",
-        "ru": "Западноанатолийский порт, связывающий трафик коридоров Восток-Запад, Северо-Запад и Юго-Запад с Эгейским морем."
+        "ru": "Западноанатолийский порт, связывающий трафик коридоров Восток-Запад, Север-Запад и Юг-Запад с Эгейским морем."
       },
       "category": "port",
       "icon": "fas:anchor",
@@ -15005,7 +15005,7 @@
       "description": {
         "az": "Culfa - Şimal-Cənub və Cənub-Qərb dəhlizləri marşrutu üzərində yerləşir.",
         "en": "Julfa lies on the North-South and South-West corridor routes.",
-        "ru": "Джульфа расположен на маршруте коридоров Север-Юг и Юго-Запад."
+        "ru": "Джульфа расположен на маршруте коридоров Север-Юг и Юг-Запад."
       },
       "category": "station",
       "icon": "fas:train",
@@ -15074,7 +15074,7 @@
       "description": {
         "az": "Şərq-Qərb, Cənub-Qərb və Zəngəzur dəhlizi trafikləri üçün əsas Anadolu dəmir yolu ötürmə nöqtəsi.",
         "en": "A key Anatolian rail handoff point for East-West, South-West, and Zangazur corridor traffic.",
-        "ru": "Ключевая анатолийская железнодорожная точка передачи потоков коридоров Восток-Запад, Юго-Запад и Зангезур."
+        "ru": "Ключевая анатолийская железнодорожная точка передачи потоков коридоров Восток-Запад, Юг-Запад и Зангезур."
       },
       "category": "station",
       "icon": "fas:train",
@@ -15143,7 +15143,7 @@
       "description": {
         "az": "Kirman - Şimal-Cənub və Cənub-Qərb dəhlizləri marşrutu üzərində yerləşir.",
         "en": "Kerman lies on the North-South and South-West corridor routes.",
-        "ru": "Керман расположен на маршруте коридоров Север-Юг и Юго-Запад."
+        "ru": "Керман расположен на маршруте коридоров Север-Юг и Юг-Запад."
       },
       "category": "station",
       "icon": "fas:train",
@@ -15325,7 +15325,7 @@
       "description": {
         "az": "Le Havre - Şərq-Qərb, Cənub-Qərb dəhlizi marşrutu üzərində Avropa Birliyi şəhəri.",
         "en": "An EU city on the East-West, South-West corridor route.",
-        "ru": "Город ЕС на маршруте коридора Восток-Запад, Юго-Запад."
+        "ru": "Город ЕС на маршруте коридора Восток-Запад, Юг-Запад."
       },
       "category": "city",
       "icon": "fas:city",
@@ -15371,7 +15371,7 @@
       "description": {
         "az": "Lisbon - Şərq-Qərb, Cənub-Qərb dəhlizi marşrutu üzərində Avropa Birliyi şəhəri.",
         "en": "An EU city on the East-West, South-West corridor route.",
-        "ru": "Город ЕС на маршруте коридора Восток-Запад, Юго-Запад."
+        "ru": "Город ЕС на маршруте коридора Восток-Запад, Юг-Запад."
       },
       "category": "city",
       "icon": "fas:city",
@@ -15442,7 +15442,7 @@
       "description": {
         "az": "Lüksemburq - Şərq-Qərb, Cənub-Qərb dəhlizi marşrutu üzərində Avropa Birliyi şəhəri.",
         "en": "An EU city on the East-West, South-West corridor route.",
-        "ru": "Город ЕС на маршруте коридора Восток-Запад, Юго-Запад."
+        "ru": "Город ЕС на маршруте коридора Восток-Запад, Юг-Запад."
       },
       "category": "city",
       "icon": "fas:city",
@@ -15465,7 +15465,7 @@
       "description": {
         "az": "Lvov - Şərq-Qərb və Cənub-Qərb dəhlizləri marşrutu üzərində yerləşir.",
         "en": "Lviv lies on the East-West and South-West corridor routes.",
-        "ru": "Львов расположен на маршруте коридоров Восток-Запад и Юго-Запад."
+        "ru": "Львов расположен на маршруте коридоров Восток-Запад и Юг-Запад."
       },
       "category": "city",
       "icon": "fas:city",
@@ -15488,7 +15488,7 @@
       "description": {
         "az": "Lyon - Cənub-Qərb dəhlizi marşrutu üzərində Avropa Birliyi şəhəri.",
         "en": "An EU city on the South-West corridor route.",
-        "ru": "Город ЕС на маршруте коридора Юго-Запад."
+        "ru": "Город ЕС на маршруте коридора Юг-Запад."
       },
       "category": "city",
       "icon": "fas:city",
@@ -15534,7 +15534,7 @@
       "description": {
         "az": "Madrid - Şərq-Qərb, Cənub-Qərb dəhlizi marşrutu üzərində Avropa Birliyi şəhəri.",
         "en": "An EU city on the East-West, South-West corridor route.",
-        "ru": "Город ЕС на маршруте коридора Восток-Запад, Юго-Запад."
+        "ru": "Город ЕС на маршруте коридора Восток-Запад, Юг-Запад."
       },
       "category": "city",
       "icon": "fas:city",
@@ -15600,7 +15600,7 @@
       "description": {
         "az": "Marsel - Cənub-Qərb dəhlizi marşrutu üzərində Avropa Birliyi şəhəri.",
         "en": "An EU city on the South-West corridor route.",
-        "ru": "Город ЕС на маршруте коридора Юго-Запад."
+        "ru": "Город ЕС на маршруте коридора Юг-Запад."
       },
       "category": "city",
       "icon": "fas:city",
@@ -15667,7 +15667,7 @@
       "description": {
         "az": "Şərq-Qərb və Cənub-Qərb dəhlizi trafikini Avropa ilə birləşdirən Aralıq dənizi qapı limanı.",
         "en": "A Mediterranean gateway port linking East-West and South-West corridor traffic to Europe.",
-        "ru": "Средиземноморский порт-ворота, связывающий трафик коридоров Восток-Запад и Юго-Запад с Европой."
+        "ru": "Средиземноморский порт-ворота, связывающий трафик коридоров Восток-Запад и Юг-Запад с Европой."
       },
       "category": "port",
       "icon": "fas:anchor",
@@ -15691,7 +15691,7 @@
       "description": {
         "az": "Milan - Şərq-Qərb, Cənub-Qərb dəhlizi marşrutu üzərində Avropa Birliyi şəhəri.",
         "en": "An EU city on the East-West, South-West corridor route.",
-        "ru": "Город ЕС на маршруте коридора Восток-Запад, Юго-Запад."
+        "ru": "Город ЕС на маршруте коридора Восток-Запад, Юг-Запад."
       },
       "category": "city",
       "icon": "fas:city",
@@ -16060,7 +16060,7 @@
       "description": {
         "az": "Paris - Şərq-Qərb, Cənub-Qərb dəhlizi marşrutu üzərində Avropa Birliyi şəhəri.",
         "en": "An EU city on the East-West, South-West corridor route.",
-        "ru": "Город ЕС на маршруте коридора Восток-Запад, Юго-Запад."
+        "ru": "Город ЕС на маршруте коридора Восток-Запад, Юг-Запад."
       },
       "category": "city",
       "icon": "fas:city",
@@ -16153,7 +16153,7 @@
       "description": {
         "az": "Prague - Cənub-Qərb dəhlizi marşrutu üzərində Avropa Birliyi şəhəri.",
         "en": "An EU city on the South-West corridor route.",
-        "ru": "Город ЕС на маршруте коридора Юго-Запад."
+        "ru": "Город ЕС на маршруте коридора Юг-Запад."
       },
       "category": "city",
       "icon": "fas:city",
@@ -16336,7 +16336,7 @@
       "description": {
         "az": "Rəşt - Şimal-Cənub və Cənub-Qərb dəhlizləri marşrutu üzərində yerləşir.",
         "en": "Rasht lies on the North-South and South-West corridor routes.",
-        "ru": "Решт расположен на маршруте коридоров Север-Юг и Юго-Запад."
+        "ru": "Решт расположен на маршруте коридоров Север-Юг и Юг-Запад."
       },
       "category": "station",
       "icon": "fas:train",
@@ -16493,7 +16493,7 @@
       "description": {
         "az": "Cənub-Qərb dəhlizi marşrutunda Qara dəniz sahilindəki Türkiyə limanı.",
         "en": "A Black Sea coast port on the South-West corridor route.",
-        "ru": "Черноморский порт Турции на маршруте коридора Юго-Запад."
+        "ru": "Черноморский порт Турции на маршруте коридора Юг-Запад."
       },
       "category": "port",
       "icon": "fas:anchor",
@@ -16793,7 +16793,7 @@
       "description": {
         "az": "Sofia - Şərq-Qərb, Cənub-Qərb dəhlizi marşrutu üzərində Avropa Birliyi şəhəri.",
         "en": "An EU city on the East-West, South-West corridor route.",
-        "ru": "Город ЕС на маршруте коридора Восток-Запад, Юго-Запад."
+        "ru": "Город ЕС на маршруте коридора Восток-Запад, Юг-Запад."
       },
       "category": "city",
       "icon": "fas:city",
@@ -16817,7 +16817,7 @@
       "description": {
         "az": "Şimal-Qərb və Şimal-Cənub dəhlizlərinin Baltik qapısı.",
         "en": "The Baltic gateway shared by the North-West and North-South corridors.",
-        "ru": "Балтийские ворота, общие для коридоров Северо-Запад и Север-Юг."
+        "ru": "Балтийские ворота, общие для коридоров Север-Запад и Север-Юг."
       },
       "category": "station",
       "icon": "fas:train",
@@ -17044,7 +17044,7 @@
       "description": {
         "az": "Trieste - Şərq-Qərb, Cənub-Qərb dəhlizi marşrutu üzərində Avropa Birliyi şəhəri.",
         "en": "An EU city on the East-West, South-West corridor route.",
-        "ru": "Город ЕС на маршруте коридора Восток-Запад, Юго-Запад."
+        "ru": "Город ЕС на маршруте коридора Восток-Запад, Юг-Запад."
       },
       "category": "city",
       "icon": "fas:city",
@@ -17315,7 +17315,7 @@
       "description": {
         "az": "Vienna - Şərq-Qərb, Cənub-Qərb dəhlizi marşrutu üzərində Avropa Birliyi şəhəri.",
         "en": "An EU city on the East-West, South-West corridor route.",
-        "ru": "Город ЕС на маршруте коридора Восток-Запад, Юго-Запад."
+        "ru": "Город ЕС на маршруте коридора Восток-Запад, Юг-Запад."
       },
       "category": "city",
       "icon": "fas:city",
@@ -17362,7 +17362,7 @@
       "description": {
         "az": "Şimal-Qərb dəhlizinin şərq ucunu təmin edən Sakit okean dəniz terminalı.",
         "en": "Pacific maritime endpoint anchoring the eastern side of the North-West corridor.",
-        "ru": "Тихоокеанский морской терминал, закрепляющий восточную часть коридора Северо-Запад."
+        "ru": "Тихоокеанский морской терминал, закрепляющий восточную часть коридора Север-Запад."
       },
       "category": "port",
       "icon": "fas:ship",
@@ -17474,7 +17474,7 @@
       "description": {
         "az": "Yalama - Şimal-Cənub və Şimal-Qərb dəhlizləri marşrutu üzərində yerləşir.",
         "en": "Yalama lies on the North-South and North-West corridor routes.",
-        "ru": "Ялама расположен на маршруте коридоров Север-Юг и Северо-Запад."
+        "ru": "Ялама расположен на маршруте коридоров Север-Юг и Север-Запад."
       },
       "category": "station",
       "icon": "fas:train",

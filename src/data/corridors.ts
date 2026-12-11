@@ -80,7 +80,7 @@ export const BAKU_PORT: PortMarker = {
   role: {
     az: "Ələt qovşağı Şərq-Qərb, Şimal-Cənub, Şimal-Qərb və Cənub-Qərb dəhlizlərini birləşdirən əsas logistika mərkəzidir.",
     en: "The Alat gateway acts as the anchor logistics hub linking the East-West, North-South, North-West, and South-West corridors.",
-    ru: "Узел в Аляте служит ключевым логистическим центром, связывающим коридоры Восток-Запад, Север-Юг, Северо-Запад и Юго-Запад.",
+    ru: "Узел в Аляте служит ключевым логистическим центром, связывающим коридоры Восток-Запад, Север-Юг, Север-Запад и Юг-Запад.",
   },
   connectedCorridorIds: [
     "middle-corridor",
@@ -389,7 +389,7 @@ export const CORRIDORS: CorridorRoute[] = applyPresentationPaths([
     name: {
       az: "Şimal-Qərb Dəhlizi",
       en: "North-West Corridor",
-      ru: "Коридор Северо-Запад",
+      ru: "Коридор Север-Запад",
     },
     routeColor: "#06B6D4",
     type: "primary",
@@ -403,7 +403,7 @@ export const CORRIDORS: CorridorRoute[] = applyPresentationPaths([
     description: {
       az: "Şimal-Qərb dəhlizi Bakı qovşağını Moskva, Sankt-Peterburq, Rusiya boyunca Uzaq Şərq çıxışları və Türkiyə bağlantıları ilə birləşdirir.",
       en: "The North-West corridor links the Baku hub with Moscow, St. Petersburg, Russia's Far East gateways, and supporting western links through Turkey.",
-      ru: "Коридор Северо-Запад связывает бакинский узел с Москвой, Санкт-Петербургом, дальневосточными выходами России и западными связями через Турцию.",
+      ru: "Коридор Север-Запад связывает бакинский узел с Москвой, Санкт-Петербургом, дальневосточными выходами России и западными связями через Турцию.",
     },
     status: "active",
     animationSpeed: 0.1,
@@ -570,7 +570,7 @@ export const CORRIDORS: CorridorRoute[] = applyPresentationPaths([
     name: {
       az: "Cənub-Qərb Dəhlizi",
       en: "South-West Corridor",
-      ru: "Коридор Юго-Запад",
+      ru: "Коридор Юг-Запад",
     },
     routeColor: "#A855F7",
     type: "primary",
@@ -584,7 +584,7 @@ export const CORRIDORS: CorridorRoute[] = applyPresentationPaths([
     description: {
       az: "Cənub-Qərb dəhlizi Bakıdan bir tərəfdən Türkiyə və Cənubi Avropa şəbəkələrinə, digər tərəfdən İran vasitəsilə Pakistan və Hindistana uzanan marşrutları əhatə edir.",
       en: "The South-West corridor covers flows from Baku toward Turkey and Southern Europe, while also extending south through Iran to Pakistan and India.",
-      ru: "Коридор Юго-Запад охватывает потоки из Баку в сторону Турции и Южной Европы, а также южное продолжение через Иран к Пакистану и Индии.",
+      ru: "Коридор Юг-Запад охватывает потоки из Баку в сторону Турции и Южной Европы, а также южное продолжение через Иран к Пакистану и Индии.",
     },
     status: "active",
     animationSpeed: 0.08,

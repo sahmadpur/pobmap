@@ -105,7 +105,7 @@ export const SEED_MARKERS: AdminMarker[] = [
       "A key Anatolian rail handoff point for East-West, South-West, and Zangazur corridor traffic.",
       {
         az: "Şərq-Qərb, Cənub-Qərb və Zəngəzur dəhlizi trafikləri üçün əsas Anadolu dəmir yolu ötürmə nöqtəsi.",
-        ru: "Ключевая анатолийская железнодорожная точка передачи потоков коридоров Восток-Запад, Юго-Запад и Зангезур.",
+        ru: "Ключевая анатолийская железнодорожная точка передачи потоков коридоров Восток-Запад, Юг-Запад и Зангезур.",
       },
     ),
     category: "station",
@@ -159,7 +159,7 @@ export const SEED_MARKERS: AdminMarker[] = [
       "Pacific maritime endpoint anchoring the eastern side of the North-West corridor.",
       {
         az: "Şimal-Qərb dəhlizinin şərq ucunu təmin edən Sakit okean dəniz terminalı.",
-        ru: "Тихоокеанский морской терминал, закрепляющий восточную часть коридора Северо-Запад.",
+        ru: "Тихоокеанский морской терминал, закрепляющий восточную часть коридора Север-Запад.",
       },
     ),
     category: "port",
@@ -339,7 +339,7 @@ export const SEED_MARKERS: AdminMarker[] = [
       "A Mediterranean gateway port linking East-West and South-West corridor traffic to Europe.",
       {
         az: "Şərq-Qərb və Cənub-Qərb dəhlizi trafikini Avropa ilə birləşdirən Aralıq dənizi qapı limanı.",
-        ru: "Средиземноморский порт-ворота, связывающий трафик коридоров Восток-Запад и Юго-Запад с Европой.",
+        ru: "Средиземноморский порт-ворота, связывающий трафик коридоров Восток-Запад и Юг-Запад с Европой.",
       },
     ),
     category: "port",
